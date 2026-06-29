@@ -27,11 +27,10 @@ const TECH_PILLS = [
 
 export function HeroSection() {
   return (
-    <section className="relative min-h-screen flex items-center justify-center pt-20 pb-10 overflow-hidden">
-      {/* Brand Background Elements */}
-      <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-blue-600/10 rounded-full blur-[120px] mix-blend-screen pointer-events-none" />
-      <div className="absolute bottom-1/4 right-1/4 w-[500px] h-[500px] bg-cyan-600/10 rounded-full blur-[150px] mix-blend-screen pointer-events-none" />
-      <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-[0.03] pointer-events-none" />
+    <section className="relative min-h-screen flex items-center justify-center pt-20 pb-10 overflow-hidden bg-white dark:bg-[#050505] transition-colors duration-500">
+      {/* Architectural Grid Background */}
+      <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(0,0,0,0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgba(0,0,0,0.05)_1px,transparent_1px)] dark:bg-[linear-gradient(to_right,#ffffff0a_1px,transparent_1px),linear-gradient(to_bottom,#ffffff0a_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] pointer-events-none transition-colors duration-500" />
+      <div className="absolute top-0 left-0 right-0 h-[500px] bg-gradient-to-b from-blue-100/50 dark:from-blue-900/10 via-transparent to-transparent pointer-events-none transition-colors duration-500" />
 
       <div className="max-w-[1400px] w-full mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
         
@@ -42,27 +41,33 @@ export function HeroSection() {
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-            className="flex items-center gap-3 px-5 py-2.5 rounded-full border border-white/10 bg-white/[0.03] backdrop-blur-xl mb-8 shadow-[0_0_30px_rgba(255,255,255,0.05)]"
+            className="flex items-center gap-3 px-5 py-2.5 rounded-full border border-black/10 dark:border-white/10 bg-black/5 dark:bg-white/[0.03] backdrop-blur-xl mb-8 shadow-sm dark:shadow-[0_0_30px_rgba(255,255,255,0.05)] transition-colors duration-500"
           >
             <span className="relative flex h-3 w-3">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-3 w-3 bg-blue-500"></span>
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-500 dark:bg-blue-400 opacity-75"></span>
+              <span className="relative inline-flex rounded-full h-3 w-3 bg-blue-600 dark:bg-blue-500"></span>
             </span>
-            <span className="text-sm font-medium text-white/90 tracking-widest uppercase">Harshit Darji • Mobile Architect</span>
+            <span className="text-sm font-medium text-black/80 dark:text-white/90 tracking-widest uppercase transition-colors duration-500">Harshit Darji • Mobile Architect</span>
           </motion.div>
 
-          <AnimatedText 
-            text="Engineering the Future of Mobile & AI." 
-            el="h1" 
-            className="text-[60px] md:text-[84px] lg:text-[96px] font-extrabold tracking-[-0.04em] leading-[0.9] text-transparent bg-clip-text bg-gradient-to-b from-white via-white/90 to-white/40 mb-8"
-          />
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.1, duration: 0.8, ease: "easeOut" }}
+          >
+            <AnimatedText 
+              text="Engineering the Future of Mobile & AI." 
+              el="h1" 
+              className="text-[60px] md:text-[84px] lg:text-[96px] font-black tracking-tighter leading-none text-black dark:text-white mb-8 transition-colors duration-500"
+            />
+          </motion.div>
 
-          <div className="flex flex-col gap-6 mb-12 border-l border-white/10 pl-6">
+          <div className="flex flex-col gap-6 mb-12 border-l border-black/10 dark:border-white/10 pl-6 transition-colors duration-500">
             <motion.p 
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: 0.3, duration: 0.8 }}
-              className="text-xl md:text-2xl text-blue-400 font-medium tracking-tight"
+              className="text-xl md:text-2xl text-blue-600 dark:text-blue-400 font-medium tracking-tight transition-colors duration-500"
             >
               Dual Mastery in Flutter & React Native
             </motion.p>
@@ -70,9 +75,9 @@ export function HeroSection() {
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: 0.4, duration: 0.8 }}
-              className="text-lg text-white/60 max-w-xl leading-relaxed font-light"
+              className="text-lg text-black/60 dark:text-white/60 max-w-xl leading-relaxed font-light transition-colors duration-500"
             >
-              I architect cross-platform mobile experiences that feel native. With absolute parity and deep expertise in both <strong className="text-blue-300 font-medium">Flutter</strong> and <strong className="text-cyan-300 font-medium">React Native</strong>, I choose the best weapon for the job—integrating complex AI infrastructures seamlessly.
+              I architect cross-platform mobile experiences that feel native. With absolute parity and deep expertise in both <strong className="text-blue-700 dark:text-blue-300 font-medium transition-colors duration-500">Flutter</strong> and <strong className="text-cyan-700 dark:text-cyan-300 font-medium transition-colors duration-500">React Native</strong>, I choose the best weapon for the job—integrating complex AI infrastructures seamlessly.
             </motion.p>
           </div>
 
@@ -83,7 +88,7 @@ export function HeroSection() {
             className="flex flex-wrap gap-3 mb-12"
           >
             {TECH_PILLS.map((tech) => (
-              <span key={tech} className="px-5 py-2 text-sm font-medium rounded-full bg-white/[0.03] border border-white/10 text-white/80 hover:bg-white/10 hover:border-white/20 transition-all cursor-default">
+              <span key={tech} className="px-5 py-2 text-sm font-medium rounded-full bg-black/5 dark:bg-white/[0.03] border border-black/10 dark:border-white/10 text-black/80 dark:text-white/80 hover:bg-black/10 dark:hover:bg-white/10 hover:border-black/20 dark:hover:border-white/20 transition-all cursor-default">
                 {tech}
               </span>
             ))}
@@ -96,16 +101,16 @@ export function HeroSection() {
             className="flex flex-wrap items-center gap-4 md:gap-6"
           >
             <Link href="/contact">
-              <MagneticButton className="px-8 py-4 bg-white text-black font-semibold rounded-full hover:scale-105 transition-transform flex items-center gap-2 shadow-[0_0_40px_rgba(255,255,255,0.2)]">
+              <MagneticButton className="px-8 py-4 bg-black dark:bg-white text-white dark:text-black font-bold rounded-lg hover:bg-black/80 dark:hover:bg-white/90 transition-colors flex items-center gap-2">
                 <Briefcase className="w-5 h-5" /> Hire Me (Full-time / Freelance)
               </MagneticButton>
             </Link>
             <Link href="/projects">
-              <MagneticButton className="px-6 py-4 bg-white/5 border border-white/10 text-white font-medium rounded-full hover:bg-white/10 transition-colors flex items-center gap-2">
+              <MagneticButton className="px-6 py-4 bg-transparent border border-black/20 dark:border-white/20 text-black dark:text-white font-medium rounded-lg hover:bg-black/5 dark:hover:bg-white/5 transition-colors flex items-center gap-2">
                 Explore Work <ArrowRight className="w-4 h-4" />
               </MagneticButton>
             </Link>
-            <a href="/resume.pdf" target="_blank" className="text-white/70 hover:text-white font-medium flex items-center gap-2 transition-colors px-4 py-4">
+            <a href="/resume.pdf" target="_blank" className="text-black/70 dark:text-white/70 hover:text-black dark:hover:text-white font-medium flex items-center gap-2 transition-colors px-4 py-4">
               <Download className="w-4 h-4" /> Resume
             </a>
           </motion.div>

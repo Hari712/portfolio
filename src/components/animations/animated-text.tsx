@@ -32,7 +32,7 @@ export function AnimatedText({ text, className, el: Wrapper = "p", once = true }
         }}
       >
         {words.map((word, wordIndex) => (
-          <span className="inline-block overflow-hidden mr-8" key={wordIndex}>
+          <span className="inline-block overflow-hidden pb-4 mr-4" key={wordIndex}>
             <motion.span className="inline-block" variants={defaultAnimations}>
               {word}
             </motion.span>
